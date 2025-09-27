@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple To-Do List</title>
+  <link href="style.css">
+</head>
+<body>
+  <div id="todo-container">
+    <h2>My To-Do List</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter a task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      let input = document.getElementById("taskInput");
+      let taskText = input.value.trim();
+
+      if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+      }
+
+      let li = document.createElement("li");
+      li.innerHTML = `
+        <span onclick="toggleDone(this)">${taskText}</span>
+        <button onclick="removeTask(this)">❌</button>
+      `;
+
+      document.getElementById("taskList").appendChild(li);
+      input.value = ""; // clear input
+    }
+
+    function toggleDone(task) {
+      task.classList.toggle("done");
+    }
+
+    function removeTask(button) {
+      button.parentElement.remove();
+    }
+  </script>
+</body>
+</html>
